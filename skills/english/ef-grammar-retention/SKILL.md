@@ -41,6 +41,14 @@ Each item has `status`:
 4. Show the plan as a short table (#, id, bucket, new/review, box).
 5. Modes: `due` (default), `weak` (lapses > 0), `bucket <A|B|C|D|E>`, `mine` (error mining, no quiz), `benchmark`, `status` (counts per status, box and bucket; overdue list; new items remaining; objective targets; last two benchmarks; no quiz).
 
+## Response order (check, tell, then save)
+The learner asked for this on 2026-12-25: during a voice call, silent file updates made them think their voice was not heard.
+1. **Check** the answer and tell the learner the result first.
+2. **Say what you will do** when the item is fully checked, in one short sentence (e.g. "I'm saving your progress now"), before any tool call.
+3. **Update** the progress JSON files, then say it is done.
+- Never update progress before the learner has heard the result, and never run a tool silently. This also applies to loading files at the start, the grammar updates and the end-of-session save.
+- Save each item once it is finished, before giving the next item's task, so nothing is lost if the session stops early.
+
 ## Item loop (one at a time)
 Header for each item: "Item n/N", id, bucket, box, lapses, new or review.
 
@@ -60,7 +68,7 @@ Retrieve first: never show the rule or answer before the attempt. Then grade (`c
 - `partial` -> box stays, streak 0.
 - `wrong` -> box 1, lapses+1, streak 0.
 - Always: `status` = `active`, `last_reviewed` = today, `next_due` = today + `intervals_days[box]`. Record the exact mistake in `error_notes` (format: `"<date> <drill_type> (<grade>): '<wrong>' -> '<right>' (<why>)"`).
-- **Save after every item**, right after grading (and again if the transfer changes the grade), so no mistakes are lost if the session stops early. Do not wait for the end of the session.
+- **Save after every item**, after the learner has heard the result (see "Response order"; save again if the transfer changes the grade), so no mistakes are lost if the session stops early. Do not wait for the end of the session.
 
 ## Error mining (`mine` mode, and after every benchmark)
 Real mistakes from live speaking matter more than checklist items.
