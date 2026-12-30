@@ -49,6 +49,13 @@ The learner asked for this on 2026-12-25: during a voice call, silent file updat
 - Never update progress before the learner has heard the result, and never run a tool silently. This also applies to loading files at the start, the grammar updates and the end-of-session save.
 - Save each item once it is finished, before giving the next item's task, so nothing is lost if the session stops early.
 
+## Natural phrasing (always correct it)
+The learner asked for this on 2026-12-30: a sentence that is grammatically correct but not what a native speaker would say still needs a correction.
+- Check every practice sentence for both grammar and naturalness. Never praise an unnatural sentence as "perfect" or "natural".
+- Say that the grammar is fine, give the natural version, name the change in a few words, and ask the learner to say it again. Stay on it until it sounds natural, or they say "next", "skip" or "stop".
+- This does not change the grammar grade: grade the target rule as usual.
+- Correct real unnaturalness (word choice, collocation, preposition, word order, wrong register), not mere style preference.
+
 ## Item loop (one at a time)
 Header for each item: "Item n/N", id, bucket, box, lapses, new or review.
 
